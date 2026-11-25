@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReState: Noise-Level-Aware State Correction for Training-Free Object Removal</title>
+    <meta name="description" content="ReState: Noise-Level-Aware State Correction for Training-Free Object Removal in Few-Step Diffusion Models.">
+    <meta name="keywords" content="ReState, object removal, training-free, few-step diffusion, distilled diffusion models, SDXL-Turbo, attention forcing, state correction">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="ReState: Noise-Level-Aware State Correction for Training-Free Object Removal">
+    <meta property="og:description" content="Training-free object removal in few-step diffusion models by correcting the masked clean prediction toward retrieved background evidence.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tdrlee.github.io/ReState/">
+    <meta property="og:image" content="https://tdrlee.github.io/ReState/static/images/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="314">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Academicons & Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<!-- ===== Floating Nav ===== -->
+<nav class="floating-nav" id="floatingNav">
+    <div class="nav-inner">
+        <span class="nav-logo">ReState</span>
+        <div class="nav-links">
+            <a href="#abstract">Abstract</a>
+            <a href="#method">Method</a>
+            <a href="#results">Results</a>
+            <a href="#bibtex">BibTeX</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== Hero: title panel ===== -->
+<header class="hero">
+    <div class="container">
+        <div class="hero-card">
+            <div class="status">Under review</div>
+
+            <h1 class="hero-title">ReState</h1>
+            <p class="hero-sub"><span class="nb">Noise-Level-Aware</span> State Correction for <span class="nb">Training-Free</span> Object Removal in <span class="nb">Few-Step</span> Diffusion Models</p>
+
+            <!-- Authors -->
+            <div class="authors authors-5">
+                <span class="author">Donghwan Lee<sup>1,*</sup></span>
+                <span class="author">Sanghyun Jo<sup>1,2,*</sup></span>
+                <span class="author">Sihyun Kim<sup>1</sup></span>
+                <span class="author">Ziseok Lee<sup>1</sup></span>
+                <span class="author">Kyungsu Kim<sup>1,†</sup></span>
+            </div>
+
+            <!-- Affiliations -->
+            <div class="affils">
+                <span class="affil"><sup>1</sup><img src="static/images/snu.png" srcset="static/images/snu.png 1x, static/images/snu_2x.png 2x" width="38" height="40" alt=""><span>Seoul National University</span></span>
+                <span class="affil"><sup>2</sup><img src="static/images/ogq.png" srcset="static/images/ogq.png 1x, static/images/ogq_2x.png 2x" width="82" height="26" alt="OGQ"></span>
+            </div>
+            <div class="author-note"><sup>*</sup> Equal contribution &nbsp;&middot;&nbsp; <sup>†</sup> Corresponding author</div>
+
+            <!-- Action Buttons -->
+            <div class="hero-actions">
+                <a href="https://arxiv.org/pdf/2610.21287" target="_blank" class="btn btn-primary">
+                    <i class="fa-solid fa-file-pdf"></i><span>Paper</span>
+                </a>
+                <a href="https://arxiv.org/abs/2610.21287" target="_blank" class="btn btn-secondary">
+                    <i class="ai ai-arxiv"></i><span>arXiv</span>
+                </a>
+                <a class="btn btn-secondary btn-disabled" aria-disabled="true" tabindex="-1" title="Coming soon">
+                    <i class="fa-brands fa-github"></i><span>Code</span><span class="soon">Soon</span>
+                </a>
+            </div>
+
+            <a class="lab-logo" href="https://aibl.snu.ac.kr" target="_blank" title="SNU AIBL: Artificial Intelligence &amp; Biomedicine Lab">
+                <img src="static/images/aibl.png" srcset="static/images/aibl.png 1x, static/images/aibl_2x.png 2x" width="119" height="104" alt="AIBL, Seoul National University">
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- ===== Key Insight ===== -->
+<section class="section section-tight">
+    <div class="container">
+        <div class="insight insight-first" data-animate>
+            <div class="insight-label">Key Insight</div>
+            <p class="insight-text">
+                Early in a few-step trajectory, <strong>changing the predicted state affects the final image directly</strong>,
+                while changing the attention route affects the trajectory only indirectly and may take effect too late.
+                ReState therefore <strong>corrects the masked clean prediction toward background evidence retrieved from the input</strong>,
+                with a noise-level-aware weight that vanishes at the final forward, and adds <strong>no denoiser evaluations</strong>.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Motivation: the problem ===== -->
+<section class="section section-tint">
+    <div class="container">
+        <h2 class="section-title" data-animate>Motivation</h2>
+        <p class="section-lead" data-animate>
+            Training-free object removal commonly redirects self-attention away from the target region.
+            On few-step distilled diffusion models, <strong>this often leaves object-shaped residuals inside the mask.</strong>
+        </p>
+        <div class="figure-block" data-animate>
+            <div class="figure-frame">
+                <img src="static/images/motivation.jpg" alt="Removal trajectories of a multi-step model (SDXL) and a few-step model (SDXL-Turbo) under attention forcing, with columns matched by noise level">
+            </div>
+            <p class="figure-caption">
+                <strong>A few-step model fixes a structured image in the mask at the first forward.</strong>
+                With attention forcing applied, the multi-step model (SDXL) starts diffuse and forms the background gradually along the trajectory,
+                while the few-step model (SDXL-Turbo) already fixes a structured image in the mask at the first forward,
+                and the short trajectory does not absorb it.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Our Approach: the solution ===== -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title" data-animate>Our Approach: Direct State Correction</h2>
+        <p class="section-lead" data-animate>
+            ReState <strong>directly corrects the masked clean prediction</strong> toward background evidence retrieved from the unmasked regions of the input,
+            and keeps object-excluding attention as a complementary constraint.
+        </p>
+        <div class="figure-block" data-animate>
+            <div class="figure-frame">
+                <img src="static/images/approach.jpg" alt="SDXL-Turbo with attention forcing leaves an object residual; SDXL-Turbo with ReState reconstructs a clean background">
+            </div>
+            <p class="figure-caption">
+                <strong>Attention forcing leaves the committed structure; ReState corrects it directly.</strong>
+                On SDXL-Turbo, the structure fixed at the first forward is what attention forcing then fails to remove, leaving an object residual.
+                ReState corrects the prediction directly and removes it.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Abstract ===== -->
+<section class="section section-tint" id="abstract">
+    <div class="container">
+        <h2 class="section-title" data-animate><span class="section-number">1</span>Abstract</h2>
+        <div class="abstract-content" data-animate>
+            <p>
+                Training-free object removal commonly redirects self-attention away from the target region,
+                but on few-step distilled diffusion models this often leaves object-shaped residuals.
+                We identify a <em>temporal mismatch</em>: a structured prediction forms inside the mask at the first forward,
+                and the short trajectory offers few later chances to revise it, while attention rerouting acts mainly in later steps.
+                Across four distilled backbones, magnitude-matched single-forward interventions show that
+                background-directed state correction affects the final result more than attention rerouting.
+            </p>
+            <p>
+                We therefore propose <strong>ReState</strong>, which corrects the masked clean prediction toward background evidence
+                retrieved from the input using a noise-level-aware weight that vanishes at the final forward.
+                ReState retains object-excluding attention as a complementary constraint and adds no denoiser evaluations.
+            </p>
+            <p>
+                Across two paired benchmarks and two few-step backbones, ReState achieves the best masked PSNR, SSIM, and LPIPS
+                among training-free methods, improving PSNR by <strong>3.17 dB</strong> on average over the strongest baseline.
+                On OBER-Test, it also outperforms DesignEdit and Attentive Eraser at their native step counts on all three metrics,
+                at more than <strong>12&times;</strong> lower latency.
+                The same configuration transfers to two additional distilled backbones without retuning.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Key Contributions ===== -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title" data-animate><span class="section-number">2</span>Contributions</h2>
+        <div class="contributions-grid">
+            <div class="contrib-card" data-animate data-delay="0">
+                <div class="contrib-number">DIAGNOSIS</div>
+                <h3>Matched Single-Forward Interventions</h3>
+                <p>Background-directed direct correction has a larger first-forward terminal removal effect than attention forcing across <strong>four distilled backbones</strong>. On the Turbo family, attention forcing at the first forward has no measurable effect on the final image.</p>
+            </div>
+            <div class="contrib-card" data-animate data-delay="100">
+                <div class="contrib-number">METHOD</div>
+                <h3>ReState</h3>
+                <p>Each forward of a few-step trajectory is given a role: the first collects background evidence from the input image, intermediate forwards with remaining noise write it into the masked clean prediction, and the final forward keeps object-excluding attention alone. It adds <strong>no denoiser evaluations</strong>.</p>
+            </div>
+            <div class="contrib-card" data-animate data-delay="200">
+                <div class="contrib-number">RESULTS</div>
+                <h3>Best Training-Free Results at Four Steps</h3>
+                <p>Across two paired benchmarks and two few-step backbones, ReState achieves the best masked PSNR, SSIM, and LPIPS among training-free methods, improving masked PSNR by <strong>3.17 dB</strong> over the strongest baseline, and transfers to SDXL-Lightning and Hyper-SDXL without per-backbone tuning.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Method Overview ===== -->
+<section class="section section-tint" id="method">
+    <div class="container">
+        <h2 class="section-title" data-animate><span class="section-number">3</span>Method</h2>
+
+        <div class="figure-block" data-animate>
+            <div class="figure-frame">
+                <img src="static/images/method_overview.png" alt="Overview of ReState: mask-excluded background retrieval, schedule across forwards, and noise-level-aware direct correction">
+            </div>
+            <p class="figure-caption">
+                <strong>Overview of ReState.</strong>
+                Features from the first generation forward retrieve background evidence <em>B</em> from unmasked source regions without an additional denoiser evaluation.
+                At each step, ReState moves the masked clean prediction toward <em>B</em> with a noise-level-aware weight <em>&omega;<sub>t</sub></em>.
+                The weight vanishes at the final forward, while object-excluding attention remains active throughout sampling.
+            </p>
+        </div>
+
+        <!-- Method Steps -->
+        <div class="method-steps">
+            <div class="method-step" data-animate>
+                <div class="step-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                </div>
+                <div class="step-content">
+                    <h3>Mask-Excluded Background Retrieval</h3>
+                    <p>Features from the first generation forward are compared between masked and unmasked positions. For each masked position, the source latents at the most similar unmasked positions are aggregated into the background evidence <em>B</em>. The retrieval shares the first forward, so the native number of denoiser evaluations is preserved.</p>
+                </div>
+            </div>
+            <div class="method-step" data-animate>
+                <div class="step-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg>
+                </div>
+                <div class="step-content">
+                    <h3>Noise-Level-Aware Direct Correction</h3>
+                    <p>At each forward, the masked clean prediction is moved toward the evidence, <em>x&#771;</em><sub>0,<em>t</em></sub> = <em>x&#770;</em><sub>0,<em>t</em></sub> + <em>&omega;<sub>t</sub></em> <em>M</em> &odot; (<em>B</em> &minus; <em>x&#770;</em><sub>0,<em>t</em></sub>), with <em>&omega;<sub>t</sub></em> = <em>&lambda;&sigma;</em><sup>2</sup><sub><em>t</em>&minus;1</sub> / (1 + <em>&lambda;&sigma;</em><sup>2</sup><sub><em>t</em>&minus;1</sub>). The corrected prediction is re-expressed as a noise prediction, and the native sampler advances on it.</p>
+                </div>
+            </div>
+            <div class="method-step" data-animate>
+                <div class="step-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V6M10 20V10M16 20v-6M22 20H2"/></svg>
+                </div>
+                <div class="step-content">
+                    <h3>Schedule across Forwards</h3>
+                    <p>The correction is strongest when noise remains and vanishes at the final forward, leaving the model free to synthesize final details. Object-excluding attention is applied throughout sampling as a complementary constraint; its additional benefit is concentrated near final synthesis.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Results ===== -->
+<section class="section" id="results">
+    <div class="container">
+        <h2 class="section-title" data-animate><span class="section-number">4</span>Results</h2>
+
+        <!-- Highlight Numbers -->
+        <div class="results-highlights" data-animate>
+            <div class="highlight-card">
+                <div class="highlight-value">0.37 s</div>
+                <div class="highlight-metric">Per Image</div>
+                <div class="highlight-desc">four steps on SDXL-Turbo; median latency on a single A100</div>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-value">&gt;12&times;</div>
+                <div class="highlight-metric">Lower Latency</div>
+                <div class="highlight-desc">than DesignEdit and Attentive Eraser at their native step counts</div>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-value">0</div>
+                <div class="highlight-metric">Added Evaluations</div>
+                <div class="highlight-desc">retrieval shares the first forward; four forwards in total</div>
+            </div>
+            <div class="highlight-card">
+                <div class="highlight-value">4</div>
+                <div class="highlight-metric">Distilled Backbones</div>
+                <div class="highlight-desc">SDXL-Turbo, SD-Turbo, SDXL-Lightning, Hyper-SDXL</div>
+            </div>
+        </div>
+
+        <!-- Main Table -->
+        <div class="figure-block" data-animate>
+            <h3>Best Masked Metrics Among Training-Free Methods</h3>
+            <div class="figure-frame">
+                <img class="tbl" style="--pt: 390" src="static/images/table_main.png" alt="Object removal on OBER-Test and RORD with SD-Turbo and SDXL-Turbo at four steps">
+            </div>
+            <p class="figure-caption">
+                <strong>Object removal on OBER-Test and RORD, on the same frozen backbone and the same four-step sampling schedule.</strong>
+                Rows with + apply the method on the backbone of their block; bold is best per column.
+                ReState achieves the best masked PSNR, SSIM, and LPIPS on both benchmarks and both backbones
+                (<em>e.g.</em>, <strong>18.75</strong> dB vs. 15.50 dB for the strongest baseline on OBER-Test with SDXL-Turbo).
+                Latency is the median per image and VRAM the peak allocation in GB.
+            </p>
+        </div>
+
+        <!-- Qualitative -->
+        <div class="figure-block" data-animate>
+            <h3>ReState Reconstructs the Background Where Baselines Leave Residuals</h3>
+            <div class="figure-frame">
+                <img src="static/images/qualitative.jpg" alt="Qualitative comparison of SDXL-Turbo, DesignEdit, Attentive Eraser, AdaEraser, ReState, and ground truth">
+            </div>
+            <p class="figure-caption">
+                <strong>Qualitative results on GT-paired benchmarks.</strong>
+                Previous training-free methods often leave object-shaped residuals in the mask, whereas ReState more closely reconstructs the paired background.
+            </p>
+        </div>
+
+        <!-- Cost -->
+        <div class="figure-block" data-animate>
+            <h3>Four Steps Against Multi-Step Baselines at Their Native Step Counts</h3>
+            <div class="figure-frame">
+                <img class="tbl" style="--pt: 355" src="static/images/table_cost.png" alt="Cost and comparison against the multi-step reference on OBER-Test">
+            </div>
+            <p class="figure-caption">
+                <strong>Cost and comparison against the multi-step reference (OBER-Test).</strong>
+                Against DesignEdit (50 inversion and 50 sampling steps) and Attentive Eraser (40 steps) on SDXL, run with their official implementations,
+                four-step ReState is higher on all three masked metrics at <strong>14.2&times;</strong> and <strong>12.4&times;</strong> lower latency.
+                Forwards counts the effective model passes.
+            </p>
+        </div>
+
+        <!-- Additional qualitative -->
+        <div class="figure-block" data-animate>
+            <h3>Additional Qualitative Results on OBER-Test</h3>
+            <div class="figure-frame">
+                <img src="static/images/qualitative_ober.jpg" alt="Additional qualitative comparison on OBER-Test with EntityErasure, SmartEraser, EraseLoRA, DesignEdit, ReState, and ground truth" loading="lazy">
+            </div>
+            <p class="figure-caption">
+                <strong>Qualitative results on OBER-Test.</strong>
+                From left to right: input with the mask overlaid in red; EntityErasure, SmartEraser, and EraseLoRA (training-based and multi-step methods);
+                DesignEdit and ReState on SDXL-Turbo with four steps; and the ground truth.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== BibTeX ===== -->
+<section class="section section-tint" id="bibtex">
+    <div class="container">
+        <h2 class="section-title" data-animate><span class="section-number">5</span>Citation</h2>
+        <div class="bibtex-block" data-animate>
+            <div class="bibtex-header">
+                <span>BibTeX</span>
+                <button class="copy-btn" onclick="copyBibtex()">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copy</span>
+                </button>
+            </div>
+            <pre class="bibtex-code" id="bibtexCode">@article{lee2026restate,
+  title   = {ReState: Noise-Level-Aware State Correction for Training-Free Object Removal in Few-Step Diffusion Models},
+  author  = {Lee, Donghwan and Jo, Sanghyun and Kim, Sihyun and Lee, Ziseok and Kim, Kyungsu},
+  journal = {arXiv preprint arXiv:2610.21287},
+  year    = {2026}
+}</pre>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-left">
+                <span class="footer-logo">ReState</span>
+                <span class="footer-venue">Under review &middot; arXiv:2610.21287</span>
+            </div>
+            <div class="footer-right">
+                Template inspired by <a href="https://nerfies.github.io" target="_blank">Nerfies</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ===== Copy BibTeX =====
+function copyBibtex() {
+    const text = document.getElementById('bibtexCode').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.copy-btn span');
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+    });
+}
+
+// ===== Floating Nav =====
+const nav = document.getElementById('floatingNav');
+window.addEventListener('scroll', () => {
+    nav.classList.toggle('visible', window.scrollY > 520);
+});
+
+// ===== Scroll Animations =====
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const delay = entry.target.dataset.delay || 0;
+            setTimeout(() => {
+                entry.target.classList.add('animate-in');
+            }, parseInt(delay));
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

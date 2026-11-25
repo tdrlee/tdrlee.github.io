@@ -1,0 +1,298 @@
+/* Chain-of-Prompts project page
+   Same light theme as the Depth-to-RGB page (../Depth2RGB/static/css/style.css):
+   white page, soft blue-grey panels, teal headings and links, bold sans titles, serif body. */
+
+:root {
+    --bg: #ffffff;
+    --panel: #f3f6f7;
+    --ink: #10181f;
+    --ink-2: #3a4853;
+    --ink-3: #6e7c87;
+
+    --teal: #1a6e80;
+    --teal-dark: #134f5c;
+    --teal-tint: #e2eef1;
+    --honor: #800020;
+
+    --line: #dce5e9;
+    --line-strong: #c5d2d8;
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    --font-serif: 'Source Serif 4', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+    --w: 1040px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: var(--font-serif);
+    font-size: 17.5px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+strong { color: var(--ink); font-weight: 600; }
+h1, h2, h3 { font-family: var(--font-sans); color: var(--ink); text-wrap: balance; }
+p { text-wrap: pretty; }
+.container { width: min(var(--w), 100% - 48px); margin-inline: auto; }
+
+/* ---------- floating nav ---------- */
+.floating-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    transform: translateY(-100%); transition: transform 0.3s ease;
+}
+.floating-nav.visible { transform: none; }
+.nav-inner {
+    width: min(var(--w), 100% - 48px); margin-inline: auto; height: 54px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.nav-logo { font-family: var(--font-sans); font-weight: 800; font-size: 16px; letter-spacing: -0.01em; color: var(--teal-dark); white-space: nowrap; }
+.nav-links { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.nav-links a:hover { color: var(--teal); text-decoration: none; }
+
+/* ---------- hero: the paper's title panel ---------- */
+.hero { padding: 56px 0 30px; }
+.hero-card { position: relative; background: var(--panel); border-radius: 22px; padding: 46px 52px 44px; }
+
+.status {
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px;
+    font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--teal-dark); background: #fff; border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 13px;
+    white-space: nowrap;
+}
+.status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+/* venue badges: the award word sits on the award colour of the homepage, so Oral and Spotlight read first */
+.venues { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+.venue-badge {
+    display: inline-flex; align-items: stretch; border: 1.5px solid var(--honor); border-radius: 10px; overflow: hidden;
+    font-family: var(--font-sans); font-size: 16px; font-weight: 700; line-height: 1; white-space: nowrap;
+    transition: transform 0.15s ease;
+}
+.venue-badge:hover { text-decoration: none; transform: translateY(-1px); }
+.venue-name { display: flex; align-items: center; padding: 9px 12px; background: #fff; color: var(--ink); }
+.venue-ws { margin-left: 0.28em; }
+.venue-award { display: flex; align-items: center; padding: 9px 14px; background: var(--honor); color: #fff; font-weight: 800; letter-spacing: 0.01em; }
+.venue-note { margin-top: 14px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+.venue-note p + p { margin-top: 4px; }
+.venue-note .award { color: var(--honor); font-weight: 700; }
+
+.hero-title { font-size: clamp(40px, 6.4vw, 70px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; }
+.hero-sub {
+    /* the full 93-character paper title: sized to stay on one line on desktop */
+    font-family: var(--font-sans); font-size: clamp(18.8px, 1.88vw, 20.5px); font-weight: 600;
+    letter-spacing: -0.015em; line-height: 1.3; color: var(--ink); text-wrap: balance; margin-top: 18px;
+}
+@media (max-width: 1000px) { .hero-sub { font-size: 19px; } }
+
+/* authors flow as inline text so a long list splits into even lines instead of stranding one name */
+.authors { margin-top: 28px; font-size: 19px; line-height: 2; color: var(--ink); text-wrap: balance; }
+.author { display: inline-block; white-space: nowrap; margin-right: 17px; }
+.author a { color: var(--ink); border-bottom: 1px solid var(--line-strong); }
+.author a:hover { color: var(--teal); border-color: var(--teal); text-decoration: none; }
+.author sup, .affil sup { font-family: var(--font-sans); font-size: 0.62em; font-weight: 600; color: var(--teal); }
+.author sup { margin-left: 1px; }
+/* the dagger reads as a plus sign in the sans face, so author marks use the serif like the paper */
+.author sup, .author-note sup { font-family: var(--font-serif); font-size: 0.68em; font-weight: 600; }
+/* all seven names stay on one line, spread across the card: the font follows the card width
+   (names take up to 51.6px per 1px of font size), and narrow screens fall back to wrapped lines */
+.hero-card { container-type: inline-size; }
+@container (min-width: 700px) {
+    .authors {
+        display: flex; flex-wrap: nowrap; justify-content: space-between;
+        font-size: clamp(12.5px, calc((100cqw - 54px) / 51.6), 17px);
+    }
+    .author { margin-right: 0; }
+}
+
+.affils { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.affil {
+    display: inline-flex; align-items: center; gap: 12px; min-height: 60px;
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 9px 20px 9px 13px;
+    font-family: var(--font-sans); font-size: 16px; font-weight: 600; color: var(--ink); white-space: nowrap;
+}
+.affil sup { font-size: 11.5px; align-self: flex-start; }
+.affil img, .lab-logo img { max-width: none; flex: none; }
+.author-note { margin-top: 12px; font-size: 14.5px; color: var(--ink-3); }
+.author-note sup { font-family: var(--font-sans); color: var(--teal); }
+.copy-email { position: relative; cursor: copy; border-bottom: 1px dotted var(--line-strong); }
+.copy-email:hover { text-decoration: none; border-bottom-color: var(--teal); }
+.copy-email.copied::after {
+    content: 'Copied'; position: absolute; left: 50%; bottom: calc(100% + 7px); transform: translateX(-50%);
+    font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; line-height: 1; white-space: nowrap;
+    color: #fff; background: var(--ink); border-radius: 6px; padding: 5px 8px; pointer-events: none;
+}
+
+.hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; padding-right: 170px; }
+.btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: var(--font-sans); font-size: 15px; font-weight: 600; padding: 11px 18px; border-radius: 11px;
+    white-space: nowrap; transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn-primary { background: var(--teal-dark); color: #fff; }
+.btn-primary:hover { background: #0f424d; }
+.btn-secondary { background: #fff; color: var(--teal-dark); border: 1px solid var(--line-strong); }
+.btn-secondary:hover { border-color: var(--teal); }
+.btn-disabled { color: var(--ink-3); border-style: dashed; cursor: default; pointer-events: none; }
+.soon {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    background: var(--panel); color: var(--ink-3); border-radius: 6px; padding: 2px 6px;
+}
+
+.lab-logo { position: absolute; right: 48px; bottom: 40px; }
+.lab-logo img { transition: transform 0.15s ease; }
+.lab-logo:hover img { transform: translateY(-2px); }
+
+/* ---------- sections ---------- */
+.section { padding: 72px 0; }
+.section-tight { padding: 26px 0 72px; }
+.section-tint { background: var(--panel); }
+.section-title {
+    display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px;
+    font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; color: var(--teal-dark);
+}
+.section-number { color: var(--teal); }
+.section-lead { font-size: 18.5px; margin: -8px 0 28px; }
+
+/* ---------- figures and tables ----------
+   Every block has the same structure and spacing: optional heading, full-width white frame, caption.
+   Tables keep the scale they have in the paper: --pt is the table width in points and 460pt is the
+   full text width, so a narrower table sits centred in the same frame instead of being blown up. */
+.figure-block + .figure-block, .results-highlights + .figure-block { margin-top: 52px; }
+.figure-block h3 { font-size: 20.5px; font-weight: 700; letter-spacing: -0.012em; margin-bottom: 14px; }
+.figure-frame { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; padding: 20px 24px; }
+.section-tint .figure-frame { border-color: var(--line-strong); }
+.figure-frame img, .figure-frame video { width: 100%; height: auto; }
+.figure-frame video { display: block; }
+.figure-frame img.tbl { width: calc(var(--pt) / 460 * 100%); margin-inline: auto; }
+.figure-caption { margin-top: 14px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+.figure-caption sup, .figure-caption sub { line-height: 0; }
+
+/* ---------- key insight ---------- */
+.insight { background: var(--panel); border-left: 5px solid var(--teal); border-radius: 0 18px 18px 0; padding: 32px 40px; margin-top: 52px; }
+.insight-label {
+    font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 10px;
+}
+.insight-text { font-size: 21px; line-height: 1.6; color: var(--ink); }
+
+/* ---------- abstract ---------- */
+.abstract-content p + p { margin-top: 14px; }
+.abstract-content em { color: var(--teal-dark); }
+
+/* ---------- contributions ---------- */
+.contributions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.contrib-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px 24px 26px; }
+.contrib-number { font-family: var(--font-sans); font-size: 13px; font-weight: 700; color: var(--teal); letter-spacing: 0.04em; margin-bottom: 8px; }
+.contrib-card h3 { font-size: 18.5px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
+.contrib-card p { font-size: 15.5px; line-height: 1.6; }
+
+/* ---------- method steps ---------- */
+.method-steps { display: grid; gap: 14px; margin-top: 36px; }
+.method-step { display: grid; grid-template-columns: 46px 1fr; gap: 18px; align-items: start; background: var(--panel); border-radius: 14px; padding: 22px 26px 24px 22px; }
+.step-icon {
+    width: 46px; height: 46px; border-radius: 12px; background: #fff; border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center; color: var(--teal);
+}
+.step-content h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
+.step-content p { font-size: 16px; line-height: 1.62; }
+/* the Method section sits on a tinted band here, so its steps turn white */
+.section-tint .method-step { background: #fff; border: 1px solid var(--line-strong); }
+.section-tint .step-icon { background: var(--panel); }
+
+/* ---------- results ---------- */
+.results-highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.highlight-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px 20px; }
+.highlight-value { font-family: var(--font-sans); font-size: clamp(32px, 3.8vw, 46px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: var(--teal-dark); white-space: nowrap; }
+.highlight-metric { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--teal); margin-top: 8px; }
+.highlight-desc { font-size: 14.5px; line-height: 1.45; color: var(--ink-3); margin-top: 6px; text-wrap: balance; }
+
+/* ---------- citation ---------- */
+.bibtex-block { background: #fff; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; }
+.bibtex-header {
+    display: flex; align-items: center; justify-content: space-between; padding: 11px 16px 11px 20px; border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3);
+}
+.copy-btn {
+    display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+    font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--teal-dark);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 11px;
+}
+.copy-btn:hover { border-color: var(--teal); }
+.bibtex-code { padding: 20px 24px; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.75; color: var(--ink); overflow-x: auto; white-space: pre; }
+
+/* ---------- footer ---------- */
+.footer { border-top: 1px solid var(--line); padding: 26px 0 34px; }
+.footer-content { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+.footer-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.footer-logo { font-family: var(--font-sans); font-weight: 800; color: var(--teal-dark); }
+.footer-venue, .footer-right { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-3); }
+
+/* ---------- reveal on scroll ---------- */
+[data-animate] { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+[data-animate].animate-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    [data-animate] { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+    .contributions-grid { grid-template-columns: 1fr; }
+    .results-highlights { grid-template-columns: repeat(2, 1fr); }
+    .hero-card { padding: 34px 28px 32px; }
+    .hero-actions { padding-right: 0; }
+    .lab-logo { position: static; display: inline-block; margin-top: 26px; }
+    .lab-logo img { height: 80px; width: auto; }
+    .figure-frame { padding: 14px 16px; }
+    .figure-frame img.tbl { width: 100%; }
+}
+@media (max-width: 560px) {
+    body { font-size: 16.5px; }
+    .container, .nav-inner { width: calc(100% - 32px); }
+    .hero { padding-top: 22px; }
+    .hero-card { padding: 28px 20px 26px; border-radius: 18px; }
+    .venues { gap: 8px; }
+    .venue-badge { font-size: 14px; }
+    .venue-name { padding: 8px 9px; }
+    .venue-award { padding: 8px 10px; }
+    .venue-ws { display: none; }
+    .authors { font-size: 17.5px; }
+    .author { margin-right: 11px; }
+    .section { padding: 52px 0; }
+    .section-tight { padding: 16px 0 52px; }
+    .insight { padding: 24px 22px; }
+    .insight-text { font-size: 18.5px; }
+    .method-step { grid-template-columns: 1fr; padding: 20px; }
+    .figure-frame { padding: 10px 12px; }
+    .figure-block + .figure-block, .results-highlights + .figure-block, .insight { margin-top: 40px; }
+    .affil { min-height: 52px; padding: 8px 16px 8px 11px; font-size: 15px; }
+    /* phones: the floating nav keeps only the section links, so the last one is not cut off */
+    .nav-logo { display: none; }
+    .nav-inner { justify-content: center; }
+    .nav-links { gap: 16px; }
+}
+@media (max-width: 350px) {
+    .results-highlights { grid-template-columns: 1fr; }
+    .affil { white-space: normal; }
+}
+
+/* ---------- ReState page additions ---------- */
+/* the insight block opens the page here (no hero video above it) */
+.insight-first { margin-top: 0; }
+/* five authors: keep names grouped on the left instead of spreading them across the card */
+@container (min-width: 700px) {
+    .authors.authors-5 { justify-content: flex-start; gap: 0 30px; font-size: 17px; }
+}
+/* hyphenated terms in the title stay on one line */
+.nb { white-space: nowrap; }
