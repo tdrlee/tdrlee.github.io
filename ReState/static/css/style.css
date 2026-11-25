@@ -296,3 +296,9 @@ p { text-wrap: pretty; }
 }
 /* hyphenated terms in the title stay on one line */
 .nb { white-space: nowrap; }
+
+/* the paper title stays on one line on desktop: its size follows the card width
+   (the title takes 46.7px per 1px of font size); narrower cards fall back to wrapped lines */
+@container (min-width: 800px) {
+    .hero-sub { white-space: nowrap; font-size: min(20.5px, calc(100cqw / 48)); }
+}
