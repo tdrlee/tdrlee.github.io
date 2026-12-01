@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donghwan Lee | SNU AIBL</title>
+
+<meta name="description" content="Donghwan Lee, integrated M.S./Ph.D. student at Seoul National University (AIBL Lab) and AI Research Engineer at OGQ. Research on generative models, object removal and inpainting, and medical imaging.">
+<meta name="keywords" content="Donghwan Lee, 이동환, Seoul National University, SNU AIBL, OGQ, diffusion models, object removal, inpainting, generative models, medical imaging">
+<meta name="author" content="Donghwan Lee">
+<link rel="canonical" href="https://tdrlee.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Donghwan Lee | SNU AIBL">
+<meta property="og:description" content="Generative models, object removal and inpainting, and medical imaging at SNU AIBL Lab.">
+<meta property="og:image" content="https://tdrlee.github.io/images/og_preview.png">
+<meta property="og:url" content="https://tdrlee.github.io/">
+<meta property="og:site_name" content="Donghwan Lee">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  /* ---------- 색과 글꼴: 여기 값만 바꾸면 전체에 적용됩니다 ---------- */
+  :root{
+    color-scheme:light;
+    --bg:#FFFFFF;
+    --ink:#1A1A1A;          /* 본문 글자 */
+    --text:#33383E;         /* 보조 글자 */
+    --muted:#4A5058;        /* 날짜, 설명 */
+    --line:#D9DCE1;         /* 섹션 구분선 */
+    --line-soft:#E6E8EC;    /* 항목 구분선 */
+    --navy:#1B365D;         /* 강조색: 링크, 섹션 제목, 학회 배지 */
+    --navy-dark:#0F2340;
+    --core:#0F766E;         /* Core AI 배지 */
+    --medical:#B45309;      /* Medical AI 배지 */
+    --honor:#A61B2B;        /* 성과 배지 (Oral, Early accept 등) */
+    --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+    --maxw:1440px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:16px}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--serif);font-size:16.5px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  a{color:var(--navy);text-decoration:none}
+  a:hover{color:var(--navy-dark);text-decoration:underline}
+  a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+  img{max-width:100%}
+  strong{font-weight:600}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+  /* ---------- 상단 메뉴 ---------- */
+  .top{border-bottom:1px solid var(--line)}
+  .top .wrap{min-height:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px}
+  .top .home{font-size:22px;font-weight:600;color:var(--ink);padding:10px 0}
+  .top nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 48px;font-size:19px;font-variant:small-caps;letter-spacing:.07em}
+  .top nav a{color:var(--text);padding:10px 0}
+  .top nav a:hover{color:var(--navy);text-decoration:none}
+  .top nav a.cv{color:var(--navy);font-weight:600}
+
+  /* ---------- About ---------- */
+  .about{display:flex;flex-wrap:wrap;gap:32px 56px;align-items:flex-start;padding:56px 0 48px}
+  .profile{flex:0 0 220px;display:flex;flex-direction:column;gap:14px}
+  .profile img.photo{display:block;width:220px;height:auto;border:1px solid var(--line)}
+  .profile .email{font-size:15px}
+  .icons{display:flex;flex-wrap:wrap;gap:6px}
+  .icons a{
+    width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+    border:1px solid #C3C8CF;color:var(--text);font-size:18px;
+    transition:color .15s ease,border-color .15s ease,background-color .15s ease;
+  }
+  .icons a:hover{color:#fff;background:var(--navy);border-color:var(--navy);text-decoration:none}
+  .intro{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px}
+  .name-block{padding-bottom:18px;border-bottom:1px solid var(--navy)}
+  h1{margin:0;font-size:46px;line-height:1.15;font-weight:600;letter-spacing:-.005em}
+  .role{margin-top:4px;font-style:italic;color:var(--muted)}
+  .intro p{margin:0}
+
+  /* ---------- 섹션 공통 ---------- */
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  section:last-of-type{padding-bottom:56px}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-bottom:12px}
+  h2{margin:0;font-size:27px;line-height:1.2;font-weight:600;font-variant:small-caps;letter-spacing:.06em;color:var(--navy)}
+  .sec-note{font-size:14px;font-style:italic;color:var(--muted)}
+
+  /* ---------- 배지 ---------- */
+  .badges{display:flex;flex-wrap:wrap;gap:6px;font-size:13.5px;line-height:1.5}
+  .b{display:inline-block;padding:1px 9px;border:1px solid transparent;font-weight:600;white-space:nowrap}
+  .b-venue{background:var(--navy);border-color:var(--navy);color:#fff}       /* 학회에 출판된 논문 */
+  .b-arxiv{background:var(--ink);border-color:var(--ink);color:#fff}         /* arXiv */
+  .b-core{background:var(--core);border-color:var(--core);color:#fff}        /* Core AI */
+  .b-medical{background:var(--medical);border-color:var(--medical);color:#fff} /* Medical AI */
+  .b-honor{background:var(--honor);border-color:var(--honor);color:#fff}     /* Oral, Early accept 등 */
+  .b-first{padding:0 9px;border:2px solid var(--ink);color:var(--ink);font-weight:700} /* First / Co-first author */
+  .b-co{border-color:#C3C8CF;color:var(--muted);font-weight:400}             /* Co-author */
+
+  /* ---------- News ---------- */
+  .news-list{column-count:2;column-gap:56px;font-size:17.5px}
+  .news-item{display:flex;gap:24px;padding:8px 0;border-bottom:1px solid var(--line-soft);break-inside:avoid}
+  .news-item .date{flex:0 0 80px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .news-item a{font-weight:600}
+  .news-item .b{margin-left:8px;padding:0 7px;font-size:12.5px;line-height:1.5;vertical-align:1px}
+
+  /* ---------- Education & Experience ---------- */
+  .bg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr));gap:6px 56px}
+  h3.sub{margin:0;font-size:16.5px;font-weight:400;font-style:italic;color:var(--muted)}
+  .bg-item{display:flex;gap:20px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line-soft)}
+  .bg-logo{flex:0 0 72px;height:72px;display:flex;align-items:center;justify-content:center;padding:7px;border:1px solid var(--line);background:#fff}
+  .bg-logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+  .bg-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .bg-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 16px}
+  .bg-top strong{font-size:18px}
+  .bg-top .period{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bg-detail{font-size:15px;color:var(--muted)}
+  .bg-detail img.mark{height:22px;width:auto;vertical-align:-5px;margin-right:6px}
+
+  /* ---------- Publications ---------- */
+  .pub{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--line-soft)}
+  .pub:last-child{border-bottom:none;padding-bottom:0}
+  .pub-fig{flex:0 0 300px;display:block;border:1px solid var(--line);background:#fff}
+  .pub-fig img{display:block;width:100%;height:auto}
+  .pub-body{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:6px}
+  .pub h3{margin:0;font-size:18px;line-height:1.35;font-weight:600;text-wrap:balance}
+  .pub h3 a{color:var(--ink)}
+  .pub h3 a:hover{color:var(--navy)}
+  .authors{font-size:15.5px;color:var(--text)}
+  .authors strong{color:var(--ink)}
+  .pub-links{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}
+
+  footer{border-top:1px solid var(--line)}
+  footer .wrap{padding-top:20px;padding-bottom:36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:14px;color:var(--muted)}
+
+  /* ---------- 좁은 화면 ---------- */
+  @media (max-width:1100px){
+    .top nav{gap:0 28px;font-size:17px}
+  }
+  @media (max-width:900px){
+    .news-list{column-count:1}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    .top .home{font-size:19px}
+    .top nav{gap:0 18px;font-size:15.5px}
+    .about{padding:36px 0;gap:24px}
+    .profile{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 20px}
+    .profile img.photo{width:128px}
+    h1{font-size:36px}
+    h2{font-size:23px}
+    .news-item{gap:14px}
+    .news-item .date{flex-basis:68px}
+    .pub-fig{flex:1 1 100%;max-width:440px}
+    .bg-item{gap:14px}
+    .bg-logo{flex-basis:56px;height:56px;padding:5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .icons a{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="#about">Donghwan Lee</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#background">Education &amp; Experience</a>
+      <a href="#publications">Publications</a>
+      <a class="cv" href="assets/CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============================== ABOUT ============================== -->
+  <div class="about" id="about">
+    <div class="profile">
+      <img class="photo" src="images/profile.jpg" alt="Portrait of Donghwan Lee" width="512" height="512">
+      <a class="email" href="mailto:tdr.lee@snu.ac.kr">tdr.lee@snu.ac.kr</a>
+      <div class="icons">
+        <a href="https://scholar.google.com/citations?user=GglaZUQAAAAJ&amp;hl=ko" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a>
+        <a href="https://openreview.net/profile?id=%7EDonghwan_Lee8" target="_blank" rel="noopener" title="OpenReview" aria-label="OpenReview"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></a>
+        <a href="https://github.com/tdrlee" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/in/donghwan-lee-448880356/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+      </div>
+    </div>
+
+    <div class="intro">
+      <div class="name-block">
+        <h1>Donghwan Lee</h1>
+        <div class="role">Integrated M.S./Ph.D. student, Seoul National University · AI Research Engineer, OGQ</div>
+      </div>
+      <!-- 자기소개: 문단 하나가 <p> ... </p> 하나입니다. -->
+      <p>My research aims at <strong>generative AI</strong> that is both <strong>efficient and faithful</strong> to its input, so that generative models can be used where data, computation, and tolerance for error are all limited. Large pretrained models already hold much of the knowledge a new task needs, and I work on reusing that knowledge directly, without additional training or heavy computation. Efficiency alone is not enough when the output has to be trusted, so I also study how a model can change only what it is asked to change and preserve the structure of its input through compression and generation. I treat these as core problems of generative modeling and carry them into medical imaging, where data are scarce and faithfulness is a clinical requirement.</p>
+      <p>I am an integrated M.S./Ph.D. student in the <a href="https://aibl.snu.ac.kr/" target="_blank" rel="noopener">AIBL Lab</a> at Seoul National University, advised by <a href="https://aibl.snu.ac.kr/team/pi-information" target="_blank" rel="noopener">Prof. Kyungsu Kim</a>. I also work as an AI Research Engineer at OGQ on image and video inpainting and editing models. I received a dual B.S. in Biomedical Engineering and Artificial Intelligence from Korea University.</p>
+    </div>
+  </div>
+
+  <!-- ============================== NEWS ==============================
+       새 소식은 목록 맨 위에 아래 한 줄을 복사해서 넣습니다. 두 열로는 자동으로 나뉩니다.
+
+       <div class="news-item"><span class="date">2027.01</span><span><a href="주소" target="_blank" rel="noopener">논문이름</a> accepted to ICLR 2027.<span class="b b-core">Core AI</span></span></div>
+
+       배지: Core AI는 class="b b-core", Medical AI는 class="b b-medical". 논문이 아닌 소식에는 배지를 넣지 않습니다.
+  -->
+  <section id="news">
+    <div class="sec-head"><h2>News</h2></div>
+    <div class="news-list">
+      <div class="news-item"><span class="date">2026.10</span><span><a href="https://arxiv.org/abs/2610.21287" target="_blank" rel="noopener">ReState</a> released on arXiv.<span class="b b-core">Core AI</span></span></div>
+      <div class="news-item"><span class="date">2026.10</span><span><a href="https://arxiv.org/abs/2610.09125" target="_blank" rel="noopener">Depth-to-RGB</a> released on arXiv.<span class="b b-core">Core AI</span></span></div>
+      <div class="news-item"><span class="date">2026.09</span><span>Our lab joined <a href="https://health.chosun.com/site/data/html_dir/2026/09/07/2026090702581.html" target="_blank" rel="noopener">AI Caregivers</a>, a Korean ARPA-H project led by Samsung Medical Center (₩18B, 2026–2030).</span></div>
+      <div class="news-item"><span class="date">2026.06</span><span><a href="https://arxiv.org/abs/2512.21545" target="_blank" rel="noopener">EraseLoRA</a> accepted to ECCV 2026.<span class="b b-core">Core AI</span></span></div>
+      <div class="news-item"><span class="date">2026.05</span><span>Awarded a MOTIR Industrial Technology Development grant on multimodal AI for intelligent design (₩600M, 2026–2028).</span></div>
+      <div class="news-item"><span class="date">2026.02</span><span><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Oh_GH-NAF_Grid-Adaptive_Hash-Level-Attended_Neural_Attenuation_Fields_for_Discrepancy-Aware_CBCT_CVPR_2026_paper.pdf" target="_blank" rel="noopener">GH-NAF</a> accepted to CVPR 2026.<span class="b b-medical">Medical AI</span></span></div>
+      <div class="news-item"><span class="date">2025.06</span><span><a href="https://arxiv.org/abs/2503.01794" target="_blank" rel="noopener">OFF-CLIP</a> accepted to MICCAI 2025 (early accept, top 9%).<span class="b b-medical">Medical AI</span></span></div>
+      <div class="news-item"><span class="date">2025.03</span><span>Started the integrated M.S./Ph.D. program at Seoul National University (AIBL Lab).</span></div>
+      <div class="news-item"><span class="date">2024.11</span><span>Joined OGQ as an AI Research Engineer.</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== EDUCATION & EXPERIENCE =====================
+       항목 하나는 <div class="bg-item"> ... </div> 한 덩어리입니다. 복사해서 내용만 바꾸면 됩니다.
+       로고는 images 폴더에 올리고 <img src="images/파일이름"> 의 파일 이름만 바꿉니다.
+  -->
+  <section id="background">
+    <div class="sec-head"><h2>Education &amp; Experience</h2></div>
+    <div class="bg-grid">
+
+      <div>
+        <h3 class="sub">Education</h3>
+
+        <div class="bg-item">
+          <div class="bg-logo"><img src="images/logo_snu.png" alt="Seoul National University"></div>
+          <div class="bg-body">
+            <div class="bg-top"><strong>Seoul National University</strong><span class="period">2025.03 – present</span></div>
+            <div>Integrated M.S./Ph.D. student, Biomedical Sciences</div>
+            <div class="bg-detail"><img class="mark" src="images/logo_aibl.png" alt=""><a href="https://aibl.snu.ac.kr/" target="_blank" rel="noopener">Artificial Intelligence &amp; Biomedicine Lab (AIBL)</a>, advised by <a href="https://aibl.snu.ac.kr/team/pi-information" target="_blank" rel="noopener">Prof. Kyungsu Kim</a></div>
+          </div>
+        </div>
+
+        <div class="bg-item">
+          <div class="bg-logo"><img src="images/logo_korea.png" alt="Korea University"></div>
+          <div class="bg-body">
+            <div class="bg-top"><strong>Korea University</strong><span class="period">2021.03 – 2025.02</span></div>
+            <div>B.S., Biomedical Engineering</div>
+            <div>B.S., Artificial Intelligence</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="sub">Experience</h3>
+
+        <div class="bg-item">
+          <div class="bg-logo"><img src="images/logo_ogq.png" alt="OGQ"></div>
+          <div class="bg-body">
+            <div class="bg-top"><strong>OGQ</strong><span class="period">2024.11 – present</span></div>
+            <div>AI Research Engineer</div>
+            <div class="bg-detail">Diffusion and flow-matching models for image and video inpainting, object removal and editing.</div>
+          </div>
+        </div>
+
+        <div class="bg-item">
+          <div class="bg-logo"><img src="images/logo_snu.png" alt="Seoul National University"></div>
+          <div class="bg-body">
+            <div class="bg-top"><strong>Seoul National University</strong><span class="period">2023.12 – 2024.08</span></div>
+            <div>Research Intern, Magnetic Resonance Lab</div>
+            <div class="bg-detail">Under-sampled MRI reconstruction with cross-domain CNNs and data consistency.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================== PUBLICATIONS ===========================
+       새 논문은 목록 맨 위에 아래 덩어리를 복사해서 넣고 내용을 바꿉니다.
+       그림은 images 폴더에 올린 뒤 파일 이름 두 군데(href와 src)를 바꿉니다.
+
+       <article class="pub">
+         <a class="pub-fig" href="images/그림.jpg" target="_blank" rel="noopener"><img src="images/그림.jpg" alt="Figure from 논문이름" loading="lazy"></a>
+         <div class="pub-body">
+           <div class="badges">
+             <span class="b b-venue">ICLR 2027</span>
+             <span class="b b-core">Core AI</span>
+             <span class="b b-first">Co-first author</span>
+           </div>
+           <h3><a href="논문주소" target="_blank" rel="noopener">논문 제목</a></h3>
+           <div class="authors"><strong>Donghwan Lee*</strong>, 공저자, 교신저자†</div>
+           <div class="pub-links"><a href="주소" target="_blank" rel="noopener">arXiv</a><a href="주소" target="_blank" rel="noopener">Code</a></div>
+         </div>
+       </article>
+
+       배지 종류 (필요 없는 줄은 지웁니다)
+         학회 논문        <span class="b b-venue">ECCV 2026</span>
+         arXiv            <span class="b b-arxiv">arXiv 2026</span>
+         분야             <span class="b b-core">Core AI</span>  또는  <span class="b b-medical">Medical AI</span>
+         1저자, 공동 1저자  <span class="b b-first">First author</span>
+         공저자           <span class="b b-co">Co-author</span>
+         성과             <span class="b b-honor">Oral</span>
+  -->
+  <section id="publications">
+    <div class="sec-head">
+      <h2>Publications</h2>
+      <span class="sec-note">* equal contribution · † corresponding author</span>
+    </div>
+
+    <article class="pub">
+      <a class="pub-fig" href="images/ReState.jpg" target="_blank" rel="noopener"><img src="images/ReState.jpg" alt="Figure from ReState" width="1400" height="632"></a>
+      <div class="pub-body">
+        <div class="badges">
+          <span class="b b-arxiv">arXiv 2026</span>
+          <span class="b b-core">Core AI</span>
+          <span class="b b-first">Co-first author</span>
+        </div>
+        <h3><a href="https://arxiv.org/abs/2610.21287" target="_blank" rel="noopener">ReState: Noise-Level-Aware State Correction for Training-Free Object Removal in Few-Step Diffusion Models</a></h3>
+        <div class="authors"><strong>Donghwan Lee*</strong>, Sanghyun Jo*, Sihyun Kim, Ziseok Lee, Kyungsu Kim†</div>
+        <div class="pub-links"><a href="https://arxiv.org/abs/2610.21287" target="_blank" rel="noopener">arXiv</a><a href="https://tdrlee.github.io/ReState/" target="_blank" rel="noopener">Project</a></div>
+      </div>
+    </article>
+
+    <article class="pub">
+      <a class="pub-fig" href="images/Depth-to-RGB.jpg" target="_blank" rel="noopener"><img src="images/Depth-to-RGB.jpg" alt="Figure from Depth-to-RGB" width="1400" height="674" loading="lazy"></a>
+      <div class="pub-body">
+        <div class="badges">
+          <span class="b b-arxiv">arXiv 2026</span>
+          <span class="b b-core">Core AI</span>
+          <span class="b b-co">Co-author</span>
+        </div>
+        <h3><a href="https://arxiv.org/abs/2610.09125" target="_blank" rel="noopener">Depth-to-RGB: Repurposing a Frozen Depth Estimator for Geometry-Guided Compositing</a></h3>
+        <div class="authors">Sanghyun Jo†, Chae Yeon Lim, <strong>Donghwan Lee</strong>, Sihyun Kim, Soo Ye Kim, Kyungsu Kim†</div>
+        <div class="pub-links"><a href="https://arxiv.org/abs/2610.09125" target="_blank" rel="noopener">arXiv</a><a href="https://shjo-april.github.io/Depth2RGB/" target="_blank" rel="noopener">Project</a></div>
+      </div>
+    </article>
+
+    <article class="pub">
+      <a class="pub-fig" href="images/EraseLoRA.jpg" target="_blank" rel="noopener"><img src="images/EraseLoRA.jpg" alt="Figure from EraseLoRA" width="1154" height="783" loading="lazy"></a>
+      <div class="pub-body">
+        <div class="badges">
+          <span class="b b-venue">ECCV 2026</span>
+          <span class="b b-core">Core AI</span>
+          <span class="b b-first">Co-first author</span>
+        </div>
+        <h3><a href="https://arxiv.org/abs/2512.21545" target="_blank" rel="noopener">EraseLoRA: MLLM-Driven Foreground Exclusion and Background Subtype Aggregation for Dataset-Free Object Removal</a></h3>
+        <div class="authors">Sanghyun Jo*†, <strong>Donghwan Lee*</strong>, Eunji Jung*, Seong Je Oh, Kyungsu Kim†</div>
+        <div class="pub-links"><a href="https://arxiv.org/abs/2512.21545" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/shjo-april/EraseLoRA" target="_blank" rel="noopener">Code</a><a href="https://shjo-april.github.io/EraseLoRA/" target="_blank" rel="noopener">Project</a></div>
+      </div>
+    </article>
+
+    <article class="pub">
+      <a class="pub-fig" href="images/GH-NAF.jpg" target="_blank" rel="noopener"><img src="images/GH-NAF.jpg" alt="Figure from GH-NAF" width="1400" height="501" loading="lazy"></a>
+      <div class="pub-body">
+        <div class="badges">
+          <span class="b b-venue">CVPR 2026</span>
+          <span class="b b-medical">Medical AI</span>
+          <span class="b b-co">Co-author</span>
+        </div>
+        <h3><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Oh_GH-NAF_Grid-Adaptive_Hash-Level-Attended_Neural_Attenuation_Fields_for_Discrepancy-Aware_CBCT_CVPR_2026_paper.pdf" target="_blank" rel="noopener">GH-NAF: Grid-Adaptive Hash-Level-Attended Neural Attenuation Fields for Discrepancy-Aware CBCT</a></h3>
+        <div class="authors">Seongje Oh*†, Ju Hwan Lee*, Chae Yeon Lim*, <strong>Donghwan Lee</strong>, Myungjin Chung, Kyungsu Kim†</div>
+        <div class="pub-links"><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Oh_GH-NAF_Grid-Adaptive_Hash-Level-Attended_Neural_Attenuation_Fields_for_Discrepancy-Aware_CBCT_CVPR_2026_paper.pdf" target="_blank" rel="noopener">Paper</a></div>
+      </div>
+    </article>
+
+    <article class="pub">
+      <a class="pub-fig" href="images/OFF-CLIP.jpg" target="_blank" rel="noopener"><img src="images/OFF-CLIP.jpg" alt="Figure from OFF-CLIP" width="1400" height="741" loading="lazy"></a>
+      <div class="pub-body">
+        <div class="badges">
+          <span class="b b-venue">MICCAI 2025</span>
+          <span class="b b-medical">Medical AI</span>
+          <span class="b b-co">Co-author</span>
+          <span class="b b-honor">Early accept, top 9%</span>
+        </div>
+        <h3><a href="https://arxiv.org/abs/2503.01794" target="_blank" rel="noopener">OFF-CLIP: Improving Normal Detection Confidence in Radiology CLIP with Simple Off-Diagonal Term Auto-Adjustment</a></h3>
+        <div class="authors">Junhyun Park*, Chanyu Moon*, <strong>Donghwan Lee</strong>, Kyungsu Kim†, Minho Hwang†</div>
+        <div class="pub-links"><a href="https://arxiv.org/abs/2503.01794" target="_blank" rel="noopener">arXiv</a></div>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Donghwan Lee</span>
+    <span>Last updated 2026.12</span>
+  </div>
+</footer>
+
+</body>
+</html>
